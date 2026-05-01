@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Recipe Dataset Assistance</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+  <h2>Recipes List</h2>
+
+  <!-- CONTROLS -->
+  <div class="controls">
+
+    <input id="search" placeholder="Search Title">
+    <button onclick="search()">Search</button>
+
+    <select onchange="changeLimit(this.value)">
+      <option value="15">15</option>
+      <option value="20">20</option>
+      <option value="30">30</option>
+      <option value="50">50</option>
+    </select>
+
+   <!-- RATING FILTER -->
+<label for="sort" style="font-weight:600;">Rating:</label>
+
+<select id="sort" onchange="changeSort()">
+  <option value="default">All Ratings</option>
+  <option value="low">Low → High</option>
+  <option value="high">High → Low</option>
+</select>
+
+
+    <select id="cuisine" onchange="changeCuisine()">
+      <option value="all">All Cuisines</option>
+    </select>
+
+  </div>
+
+  <!-- TOTAL COUNT -->
+  <p id="totalCount"></p>
+
+  <!-- LOADER -->
+  <div id="loader" class="loader">Loading recipes...</div>
+
+  <!-- TABLE -->
+  <table id="table">
+    <tr>
+      <th>S.No</th>
+      <th>Title</th>
+      <th>Cuisine</th>
+      <th>Rating</th>
+      <th>Total Time</th>
+      <th>Serves</th>
+    </tr>
+  </table>
+
+  <!-- PAGINATION -->
+  <div class="paginationBox">
+    <button onclick="prevPage()">Previous</button>
+    <span id="pageInfo">Page 1 / 1</span>
+    <button onclick="nextPage()">Next</button>
+  </div>
+
+</div>
+
+<!-- ================= DRAWER ================= -->
+
+<div id="drawer" class="drawer">
+
+  <h3 id="dTitle"></h3>
+
+  <hr>
+
+  <b>Description</b>
+  <p id="dDesc"></p>
+
+  <hr>
+
+  <b>Total Time</b>
+  <p onclick="toggleTime()" class="timeToggle">
+    <span id="dTotal"></span> ▼
+  </p>
+
+  <div id="timeBox" style="display:none;">
+    Prep: <span id="dPrep"></span><br>
+    Cook: <span id="dCook"></span>
+  </div>
+
+  <hr>
+
+  <h4>Nutrition</h4>
+
+  <table>
+    <tr>
+      <th>Calories</th>
+      <th>Carbs</th>
+      <th>Cholesterol</th>
+      <th>Fiber</th>
+      <th>Protein</th>
+      <th>Saturated Fat</th>
+      <th>Sodium</th>
+      <th>Sugar</th>
+      <th>Fat</th>
+    </tr>
+
+    <tr>
+      <td id="dCalories"></td>
+      <td id="dCarbs"></td>
+      <td id="dCholesterol"></td>
+      <td id="dFiber"></td>
+      <td id="dProtein"></td>
+      <td id="dSaturatedFat"></td>
+      <td id="dSodium"></td>
+      <td id="dSugar"></td>
+      <td id="dFat"></td>
+    </tr>
+  </table>
+
+  <br>
+
+  <button onclick="closeDrawer()">Close</button>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
